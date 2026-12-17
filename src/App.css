@@ -163,6 +163,13 @@ section li {
   padding: 0.25rem 0;
 }
 
+.plain-list .news-date {
+  display: inline-block;
+  min-width: 4.6rem;
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+}
+
 .plain-list .prof {
   font-weight: 600;
 }

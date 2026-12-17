@@ -434,41 +434,28 @@ function App() {
         </section>
 
         <section>
+          <h2>News</h2>
+          <ul className="plain-list">
+            <li>
+              <span className="news-date">Dec 2026</span>
+              Two papers accepted to ICLR 2027: <em>The Reward Horizon Problem</em> and <em>Don&apos;t Repeat Yourself</em>.
+            </li>
+            <li>
+              <span className="news-date">Dec 2026</span>
+              Traveling to NeurIPS 2026 in Sydney to present four workshop posters.
+            </li>
+          </ul>
+        </section>
+
+        <section>
           <h2>Papers</h2>
           <div className="sub-label">Working</div>
-          <div className="pub-entry">
-            <div className="pub-title">The Reward Horizon Problem: Learning From Delayed Feedback</div>
-            <div className="pub-authors"><strong>Eric Fithian</strong>, <a href="https://suproteem.is/" target="_blank" rel="noopener noreferrer">Suproteem K. Sarkar</a></div>
-            <div className="pub-meta">
-              Working paper, 2026 · Accepted poster at{" "}
-              <a href="https://tai-eval.github.io/" target="_blank" rel="noopener noreferrer">TAE: Can We Trust AI Evaluation? (NeurIPS 2026 workshop)</a>
-              {" "}· Under review at ICLR 2027
-            </div>
-            <div className="pub-links">
-              <a href="/papers/The_Reward_Horizon_Problem.pdf" target="_blank" rel="noopener noreferrer">Paper</a>
-            </div>
-          </div>
-
-          <div className="pub-entry">
-            <div className="pub-title">Don&apos;t Repeat Yourself: Self-Supervised Fine-Tuning for Coverage</div>
-            <div className="pub-authors"><strong>Eric Fithian</strong>, <a href="https://www.skobelev.me/" target="_blank" rel="noopener noreferrer">Kirill Skobelev</a>, <a href="https://xyhan.me/" target="_blank" rel="noopener noreferrer">X.Y. Han</a></div>
-            <div className="pub-meta">
-              Working paper, 2026 · Accepted to{" "}
-              <a href="https://pretrain2posttrain.github.io/" target="_blank" rel="noopener noreferrer">Transitioning from Pre-Training to Post-Training (NeurIPS 2026 workshop)</a>
-              {" "}· Under review at ICLR 2027
-            </div>
-            <div className="pub-links">
-              <a href="https://arxiv.org/abs/2609.31688" target="_blank" rel="noopener noreferrer">arXiv</a>
-            </div>
-          </div>
-
           <div className="pub-entry">
             <div className="pub-title">Fine-Tuning Fixes Mode Collapse and Over-Dispersion in LLMs</div>
             <div className="pub-authors"><a href="https://www.skobelev.me/" target="_blank" rel="noopener noreferrer">Kirill Skobelev</a>, <strong>Eric Fithian</strong>, <a href="https://xyhan.me/" target="_blank" rel="noopener noreferrer">X.Y. Han</a></div>
             <div className="pub-meta">
               arXiv preprint, 2026 · Accepted to{" "}
               <a href="https://pretrain2posttrain.github.io/" target="_blank" rel="noopener noreferrer">Transitioning from Pre-Training to Post-Training (NeurIPS 2026 workshop)</a>
-              {" "}· Under review at ICLR 2027
             </div>
             <div className="pub-links">
               <a href="https://arxiv.org/abs/2609.16454" target="_blank" rel="noopener noreferrer">arXiv</a>
@@ -509,6 +496,30 @@ function App() {
           </div>
 
           <div className="sub-label">Published</div>
+          <div className="pub-entry">
+            <div className="pub-title">The Reward Horizon Problem: Learning From Delayed Feedback</div>
+            <div className="pub-authors"><strong>Eric Fithian</strong>, <a href="https://suproteem.is/" target="_blank" rel="noopener noreferrer">Suproteem K. Sarkar</a></div>
+            <div className="pub-meta">
+              Accepted to ICLR 2027 · Poster at{" "}
+              <a href="https://tai-eval.github.io/" target="_blank" rel="noopener noreferrer">TAE: Can We Trust AI Evaluation? (NeurIPS 2026 workshop)</a>
+            </div>
+            <div className="pub-links">
+              <a href="/papers/The_Reward_Horizon_Problem.pdf" target="_blank" rel="noopener noreferrer">Paper</a>
+            </div>
+          </div>
+
+          <div className="pub-entry">
+            <div className="pub-title">Don&apos;t Repeat Yourself: Self-Supervised Fine-Tuning for Coverage</div>
+            <div className="pub-authors"><strong>Eric Fithian</strong>, <a href="https://www.skobelev.me/" target="_blank" rel="noopener noreferrer">Kirill Skobelev</a>, <a href="https://xyhan.me/" target="_blank" rel="noopener noreferrer">X.Y. Han</a></div>
+            <div className="pub-meta">
+              Accepted to ICLR 2027 · Poster at{" "}
+              <a href="https://pretrain2posttrain.github.io/" target="_blank" rel="noopener noreferrer">Transitioning from Pre-Training to Post-Training (NeurIPS 2026 workshop)</a>
+            </div>
+            <div className="pub-links">
+              <a href="https://arxiv.org/abs/2609.31688" target="_blank" rel="noopener noreferrer">arXiv</a>
+            </div>
+          </div>
+
           <div className="pub-entry">
             <div className="pub-title">Leveraging Pre-Trained Transformers and Facial Embeddings for Multimodal Hirability Prediction in Job Interviews</div>
             <div className="pub-authors"><strong>Eric Fithian</strong>, <a href="https://www.colorado.edu/cs/theodora-chaspari" target="_blank" rel="noopener noreferrer">Theodora Chaspari</a></div>
