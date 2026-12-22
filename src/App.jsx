@@ -487,7 +487,7 @@ function App() {
             <div className="pub-title">Fine-Tuning Fixes Mode Collapse and Over-Dispersion in LLMs</div>
             <div className="pub-authors"><a href="https://www.skobelev.me/" target="_blank" rel="noopener noreferrer">Kirill Skobelev</a>, <strong>Eric Fithian</strong>, <a href="https://xyhan.me/" target="_blank" rel="noopener noreferrer">X.Y. Han</a></div>
             <div className="pub-meta">
-              arXiv preprint, 2026 · Accepted to{" "}
+              arXiv preprint, 2026 · Presented at{" "}
               <a href="https://pretrain2posttrain.github.io/" target="_blank" rel="noopener noreferrer">Transitioning from Pre-Training to Post-Training (NeurIPS 2026 workshop)</a>
             </div>
             <div className="pub-links">
@@ -518,7 +518,7 @@ function App() {
               <a href="https://www.skobelev.me/" target="_blank" rel="noopener noreferrer">Kirill Skobelev</a>, <strong>Eric Fithian</strong>, <a href="https://yegorbaranovski.com/" target="_blank" rel="noopener noreferrer">Yegor Baranovski</a>, Jack Cook, Sandeep Angara, Shauna Otto, Zhuang-Fang Yi, John Zhu, Neeraj Mainkar, <a href="https://margauxmasson.com/" target="_blank" rel="noopener noreferrer">Margaux Masson-Forsythe</a>, <a href="https://developingbrainresearchlab.org/danielad-bio/" target="_blank" rel="noopener noreferrer">Daniel A. Donoho</a>, <a href="https://xyhan.me/" target="_blank" rel="noopener noreferrer">X.Y. Han</a>
             </div>
             <div className="pub-meta">
-              arXiv &amp; medRxiv preprint, 2026 · Accepted to{" "}
+              arXiv &amp; medRxiv preprint, 2026 · Presented at{" "}
               <a href="https://genai4health.github.io/2026-NeurIPS/" target="_blank" rel="noopener noreferrer">GenAI for Health (NeurIPS 2026 workshop)</a>
               {" "}· Under review at <em>NEJM AI</em>
             </div>
