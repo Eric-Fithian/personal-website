@@ -7,7 +7,7 @@ status: unlisted
 
 Note: This was written entirely with my own two hands
 
-The main way we interact with AI is through a back-and-forth chat. This setting is collaborative. You typically have some task or goal and aim to achieve that through your interaction with an AI agent or chatbot. **Many goals require some level of collaboration.** Broadly, any interaction that required more than one prompt was in some way collaborative. Yet, modern AI agents are not optimized for collaboration.
+The main way we interact with AI is through a back-and-forth chat. This setting is collaborative. You typically have some task or goal and aim to achieve that through your interaction with an AI agent or chatbot. **Many goals require some level of collaboration.** Broadly, any interaction that requires more than one prompt is in some way collaborative. Yet, modern AI agents are not optimized for collaboration.
 
 ## Issue 1: Optimizing for completion rather than collaboration
 
