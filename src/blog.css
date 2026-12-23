@@ -98,8 +98,20 @@
   word-break: break-all;
 }
 
+.post-body > img {
+  border-radius: 12px;
+}
+
 .post-body > * {
   margin-bottom: 1.1rem;
+}
+
+/* Pulled up out of the body's top margin so it reads as part of the byline. */
+.post-body > .post-note:first-child {
+  margin-top: -1.8rem;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  text-align: left;
 }
 
 .post-body h2,

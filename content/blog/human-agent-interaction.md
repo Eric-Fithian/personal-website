@@ -6,9 +6,9 @@ status: published
 image: /blog/human-agent-interaction/attention_gap_road_simplified.png
 ---
 
-<img src="/blog/human-agent-interaction/attention_gap_road_simplified.svg" width="1600" height="900" alt="A robot prints a long page that unrolls like a road. A person's footprints pass a red block of words, where a path leads to a flag, and the person walks on off the edge of the land.">
+<p class="post-note">Note: This was written entirely with my own two hands</p>
 
-Note: This was written entirely with my own two hands
+<img src="/blog/human-agent-interaction/attention_gap_road_simplified.svg" width="1600" height="900" alt="A robot prints a long page that unrolls like a road. A person's footprints pass a red block of words, where a path leads to a flag, and the person walks on off the edge of the land.">
 
 The main way we interact with AI is through a back-and-forth chat. This setting is collaborative. You typically have some task or goal and aim to achieve that through your interaction with an AI agent or chatbot. **Many goals require some level of collaboration.** Broadly, any interaction that requires more than one prompt is in some way collaborative. Yet, modern AI agents are not optimized for collaboration.
 
