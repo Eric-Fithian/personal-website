@@ -1,0 +1,206 @@
+@import "katex/dist/katex.min.css";
+@import "highlight.js/styles/github.css";
+
+.blog-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.blog-page .container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+}
+
+.blog-page .footer {
+  margin-top: auto;
+  padding-top: 2.5rem;
+}
+
+.post-body,
+.post-list p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.post {
+  position: relative;
+}
+
+/* Narrow screens have no margin to hang it in, so it sits in the gap under the tabs. */
+.back-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -1.25rem 0 0.25rem -0.45rem;
+  border-radius: 50%;
+  color: var(--text-secondary);
+}
+
+.back-link:hover {
+  background: #f1f2f4;
+  color: var(--text);
+}
+
+@media (min-width: 800px) {
+  .back-link {
+    position: absolute;
+    top: 0.05rem;
+    left: -2.75rem;
+    margin: 0;
+  }
+}
+
+.blog-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.4rem;
+}
+
+.post-date {
+  display: block;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.post-list {
+  list-style: none;
+  margin-top: 1.5rem;
+}
+
+.post-list li {
+  margin-bottom: 1.6rem;
+}
+
+.post-list-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.post-list p,
+.post-empty {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.post-body {
+  margin-top: 2rem;
+  overflow-wrap: break-word;
+}
+
+.post-body > * {
+  margin-bottom: 1.1rem;
+}
+
+.post-body h2,
+.post-body h3 {
+  line-height: 1.35;
+  margin-top: 2rem;
+  margin-bottom: 0.7rem;
+}
+
+.post-body h2 {
+  font-size: 1.25rem;
+}
+
+.post-body h3 {
+  font-size: 1.05rem;
+}
+
+.post-body ul,
+.post-body ol {
+  padding-left: 1.4rem;
+}
+
+.post-body li {
+  margin-bottom: 0.25rem;
+}
+
+.post-body li > ul,
+.post-body li > ol {
+  margin-top: 0.25rem;
+}
+
+.post-body img,
+.post-body video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.post-body figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.post-body blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid #ddd;
+  color: var(--text-secondary);
+}
+
+.post-body .callout {
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  background: #f6f7f9;
+}
+
+.post-body summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.post-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.87em;
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: #f6f7f9;
+}
+
+.post-body pre {
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  background: #f6f7f9;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+.post-body pre code {
+  padding: 0;
+  background: none;
+}
+
+.post-body table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.post-body th,
+.post-body td {
+  padding: 0.4rem 0.7rem;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
+}
+
+.post-body hr {
+  border: none;
+  border-top: 1px solid #e5e5e5;
+  margin-block: 2rem;
+}
+
+.post-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.5rem;
+}

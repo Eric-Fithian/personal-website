@@ -25,6 +25,9 @@ dist-ssr
 *.sln
 *.sw?
 
+# Generated from content/blog by scripts/blog-plugin.js
+/blog
+
 # Copied from cv/cv.pdf by the build script
 public/cv
 
