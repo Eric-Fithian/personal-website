@@ -7,7 +7,7 @@ Local project.
 Eric writes posts in Notion and asks an agent to publish them; there is no editor.
 
 - A post is `content/blog/<kebab-slug>.md`; the filename is its URL, `/blog/<slug>/`.
-- Frontmatter: `title`, `date` (`YYYY-MM-DD`, sets list order), `summary` (one sentence), optional `image` (social preview, a PNG or JPG path such as `/blog/<slug>/cover.png`), `status`:
+- Frontmatter: `title`, `date` (`YYYY-MM-DD`, sets list order), `summary` (one sentence), optional `image` (list thumbnail and social preview, a 16:9 PNG or JPG path such as `/blog/<slug>/cover.png`; `summary` is only used for link previews and search), `status`:
   - `published`: listed on `/blog/`.
   - `unlisted`: deployed but not listed, so only people with the link see it. Used to get feedback before going public.
   - `draft`: dev server only, never deployed.

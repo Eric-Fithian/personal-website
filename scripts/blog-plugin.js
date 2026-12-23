@@ -93,9 +93,10 @@ ${
   posts.length
     ? `<ul class="post-list">${posts
         .map(
-          (post) => `<li>${dateTag(post)}
-<a class="post-list-title" href="/blog/${post.slug}/">${escapeHtml(post.title)}</a>
-<p>${escapeHtml(post.summary)}</p></li>`,
+          (post) => `<li><a class="post-card" href="/blog/${post.slug}/">
+<div>${dateTag(post)}
+<span class="post-list-title">${escapeHtml(post.title)}</span></div>
+${post.image ? `<img class="post-thumbnail" src="${escapeHtml(post.image)}" alt="" />` : ""}</a></li>`,
         )
         .join("\n")}</ul>`
     : `<p class="post-empty">No posts yet.</p>`

@@ -19,10 +19,15 @@
   padding-top: 2.5rem;
 }
 
-.post-body,
-.post-list p {
+.post-body {
   text-align: justify;
   hyphens: auto;
+  /* Only long words break, leaving at least four letters on each side. Safari needs its own properties. */
+  hyphenate-limit-chars: 10 4 4;
+  -webkit-hyphenate-limit-before: 4;
+  -webkit-hyphenate-limit-after: 4;
+  -webkit-hyphenate-limit-lines: 1;
+  text-wrap: pretty;
 }
 
 .post {
@@ -71,19 +76,50 @@
 
 .post-list {
   list-style: none;
-  margin-top: 1.5rem;
+  margin-top: 0.7rem;
 }
 
 .post-list li {
-  margin-bottom: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+/* The negative margin lets the highlight extend past the text while the text stays aligned with the heading. */
+.post-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-inline: -1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  color: var(--text);
+  transition: background-color 120ms ease-out;
+}
+
+.post-card:hover,
+.post-card:focus-visible {
+  background: #f1f2f4;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.post-card:hover .post-list-title,
+.post-card:focus-visible .post-list-title {
+  text-decoration: underline;
 }
 
 .post-list-title {
+  display: block;
   font-weight: 600;
   font-size: 1.05rem;
 }
 
-.post-list p,
+.post-thumbnail {
+  flex-shrink: 0;
+  width: clamp(6rem, 28vw, 10rem);
+  border-radius: 8px;
+}
+
 .post-empty {
   font-size: 0.9rem;
   color: var(--text-secondary);
