@@ -7,6 +7,7 @@ import { parse } from "yaml";
 
 const CONTENT_DIR = "content/blog";
 const OUTPUT_DIR = "blog";
+const SITE_URL = "https://ericfithian.com";
 
 // Captures the YAML between the opening and closing "---" lines, then the Markdown body after them.
 const FRONTMATTER = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
@@ -25,18 +26,24 @@ const markdown = new MarkdownIt({
 
 const escapeHtml = markdown.utils.escapeHtml;
 
+// Marks links whose text is the address itself, so that only those may wrap mid-word.
+markdown.renderer.rules.link_open = (tokens, index, options, _, self) => {
+  if (tokens[index + 1].content === tokens[index].attrGet("href")) tokens[index].attrJoin("class", "bare-url");
+  return self.renderToken(tokens, index, options);
+};
+
 function readPost(file) {
   const slug = basename(file, ".md");
   if (!SLUG.test(slug)) throw new Error(`${file}: filename must be a kebab-case slug`);
   const match = readFileSync(`${CONTENT_DIR}/${file}`, "utf8").match(FRONTMATTER);
   if (!match) throw new Error(`${file}: missing frontmatter block`);
-  const { title, date, summary, status, ...unknown } = parse(match[1]);
+  const { title, date, summary, status, image, ...unknown } = parse(match[1]);
   if (!title) throw new Error(`${file}: frontmatter needs a title`);
   if (!ISO_DATE.test(date) || Number.isNaN(Date.parse(date))) throw new Error(`${file}: date must be YYYY-MM-DD`);
   if (!summary) throw new Error(`${file}: frontmatter needs a summary`);
   if (!STATUSES.includes(status)) throw new Error(`${file}: status must be one of ${STATUSES.join(", ")}`);
   if (Object.keys(unknown).length) throw new Error(`${file}: unknown frontmatter keys ${Object.keys(unknown)}`);
-  return { slug, title, date, summary, status, body: markdown.render(match[2]) };
+  return { slug, title, date, summary, status, image, body: markdown.render(match[2]) };
 }
 
 const formatDate = (date) =>
@@ -45,7 +52,11 @@ const formatDate = (date) =>
 const dateTag = ({ date, status }) =>
   `<time class="post-date" datetime="${date}">${formatDate(date)}${status === "draft" ? " · Draft" : ""}</time>`;
 
-const page = ({ title, description, content, noindex }) => `<!doctype html>
+const socialImage = (path) => `
+    <meta property="og:image" content="${SITE_URL}${escapeHtml(path)}" />
+    <meta name="twitter:card" content="summary_large_image" />`;
+
+const page = ({ title, description, content, noindex, image }) => `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -53,7 +64,7 @@ const page = ({ title, description, content, noindex }) => `<!doctype html>
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />${noindex ? '\n    <meta name="robots" content="noindex" />' : ""}
     <meta property="og:title" content="${escapeHtml(title)}" />
-    <meta property="og:description" content="${escapeHtml(description)}" />
+    <meta property="og:description" content="${escapeHtml(description)}" />${image ? socialImage(image) : ""}
     <link rel="stylesheet" href="/src/index.css" />
     <link rel="stylesheet" href="/src/App.css" />
     <link rel="stylesheet" href="/src/blog.css" />
@@ -96,6 +107,7 @@ const postPage = (post) =>
     title: `${post.title} · Eric Fithian`,
     description: post.summary,
     noindex: post.status === "unlisted",
+    image: post.image,
     content: `<article class="post">
 <a class="back-link" href="/blog/" aria-label="Back to all posts" title="All posts"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg></a>
 <h1 class="blog-title">${escapeHtml(post.title)}</h1>

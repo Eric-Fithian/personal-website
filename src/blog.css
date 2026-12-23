@@ -94,12 +94,18 @@
   overflow-wrap: break-word;
 }
 
+.post-body .bare-url {
+  word-break: break-all;
+}
+
 .post-body > * {
   margin-bottom: 1.1rem;
 }
 
 .post-body h2,
 .post-body h3 {
+  text-align: left;
+  hyphens: manual;
   line-height: 1.35;
   margin-top: 2rem;
   margin-bottom: 0.7rem;
