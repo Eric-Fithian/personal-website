@@ -14,11 +14,11 @@ The main way we interact with AI is through a back-and-forth chat. This setting 
 
 ## Issue 1: Optimizing for completion rather than collaboration
 
-While the SSS (Specifics of the Secret Sauce) is locked behind closed doors, there is a general consensus that most of the recent agent advancements have been a product of RL environments. This is the best guess we have based on the latest DeepSeek paper ([DeepSeek-AI, 2026](https://arxiv.org/abs/2609.19969)). The issue is that in these environments, **agents are optimized** to achieve well-specified goals **without human collaboration** ([Shen et al. 2025](https://arxiv.org/abs/2510.25744)). A collaborative training environment with a human is hard to scale.
+While the SSS (Specifics of the Secret Sauce) are locked behind closed doors, there is a general consensus that recent agent advancements are a product of RL environments. This is the best guess we have based on the latest DeepSeek paper ([DeepSeek-AI, 2026](https://arxiv.org/abs/2609.19969)). The issue is that in these environments, **agents are optimized** to achieve well-specified goals **without human collaboration** ([Shen et al. 2025](https://arxiv.org/abs/2510.25744)). A collaborative training environment with a human is hard to scale.
 
 ## Issue 2: Humans have limited attention
 
-I rarely ever read every word that my agent responds with. According to [Brysbaert (2019)](https://doi.org/10.1016/j.jml.2019.104047), the average human reads 238 words per minute. We can use this to estimate the time a user spends reading an agent’s response (using the timestamps on the transcript) (similar to [Nielsen, 2008](https://www.nngroup.com/articles/how-little-do-users-read/)). Across 62,302 Claude Code chat exchanges from [SWE-chat](https://huggingface.co/datasets/SALT-NLP/SWE-chat) ([Baumann et al. 2026](https://arxiv.org/abs/2604.20779)), **16.2% of agent responses were partly skimmed** (Figure 1, left). This only gets worse as agent response length increases: users skim 13.1% of \<300 word responses compared to 37.7% of 300+ word responses. Among responses that are skimmed, **users skip roughly 30-60% of the agent response**, depending on length (Figure 1, right).
+I rarely read every word of my agents’ responses. According to [Brysbaert (2019)](https://doi.org/10.1016/j.jml.2019.104047), the average human reads 238 words per minute. We can use this to estimate the time a user spends reading an agent’s response (using the timestamps on the transcript) (similar to [Nielsen, 2008](https://www.nngroup.com/articles/how-little-do-users-read/)). Across 62,302 Claude Code chat exchanges from [SWE-chat](https://huggingface.co/datasets/SALT-NLP/SWE-chat) ([Baumann et al. 2026](https://arxiv.org/abs/2604.20779)), **16.2% of agent responses were partly skimmed** (Figure 1, left). This only gets worse as agent response length increases: users partly skim 13.1% of \<300 word responses compared to 37.7% of 300+ word responses. Among responses that are skimmed, **users skip roughly 30-60% of the agent response**, depending on length (Figure 1, right).
 
 <figure>
   <img src="/blog/human-agent-interaction/missed_message_and_word_share_over_missed_panels_by_length.svg" width="1600" height="760" alt="Figure 1: Longer responses are skimmed more often.">
@@ -48,13 +48,13 @@ These issues leave us with a situation where:
 This results in **inefficient interaction**, manifesting in:
 
 - users ask for **things the agent already did or answered**
-- users make **bad requests** based on incorrect or incomplete information
-- the **goal is not achieved as fast** as it could have been ([Liu et al. 2026](https://arxiv.org/abs/2612.11568))
-- the **goal is never achieved** if critical information is never aligned on
+- with incorrect or incomplete information **users make bad requests**
+- the **goal is not achieved as efficiently** as possible ([Liu et al. 2026](https://arxiv.org/abs/2612.11568))
+- if critical information is never aligned on the **goal may never be achieved**
 
 ## Final Thoughts
 
-There are many uses of AI that are not collaborative, especially as these AI agents become more capable. However, I believe agents will need to collaborate with humans in this back-and-forth style for the near future. I also think **there are many important tasks where collaboration is a requirement**, such as tutoring or even public policy. Collaboration will also be essential for ✨AI alignment✨.
+There are many uses of AI that are not collaborative, especially as AI agents become more capable. However, I believe agents will need to collaborate with humans in this back-and-forth style for the near future. I also think **there are many important tasks where collaboration is a requirement**, such as tutoring or even public policy. Collaboration will also be essential for ✨AI alignment✨.
 
 ### References
 
