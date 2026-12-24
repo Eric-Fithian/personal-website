@@ -48,9 +48,9 @@ These issues leave us with a situation where:
 This results in **inefficient interaction**, manifesting in:
 
 - users ask for **things the agent already did or answered**
-- with incorrect or incomplete information **users make bad requests**
+- with incorrect or incomplete information, **users make bad requests**
 - the **goal is not achieved as efficiently** as possible ([Liu et al. 2026](https://arxiv.org/abs/2612.11568))
-- if critical information is never aligned on the **goal may never be achieved**
+- if critical information is never aligned on, the **goal may never be achieved**
 
 ## Final Thoughts
 
