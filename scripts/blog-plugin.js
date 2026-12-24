@@ -94,9 +94,9 @@ ${
     ? `<ul class="post-list">${posts
         .map(
           (post) => `<li><a class="post-card" href="/blog/${post.slug}/">
+${post.image ? `<img class="post-thumbnail" src="${escapeHtml(post.image)}" alt="" />` : ""}
 <div>${dateTag(post)}
-<span class="post-list-title">${escapeHtml(post.title)}</span></div>
-${post.image ? `<img class="post-thumbnail" src="${escapeHtml(post.image)}" alt="" />` : ""}</a></li>`,
+<span class="post-list-title">${escapeHtml(post.title)}</span></div></a></li>`,
         )
         .join("\n")}</ul>`
     : `<p class="post-empty">No posts yet.</p>`

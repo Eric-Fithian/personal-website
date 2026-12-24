@@ -87,7 +87,6 @@
 .post-card {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   margin-inline: -1rem;
   padding: 0.8rem 1rem;
