@@ -9,11 +9,14 @@ function App() {
 
   return (
     <>
-      <main className="container">
+      <header className="site-header">
         <nav className="site-tabs">
+          <a className="site-name" href="/">Eric Fithian</a>
           <a href="/" aria-current="page">Home<span className="tab-indicator"></span></a>
           <a href="/blog/">Blog</a>
         </nav>
+      </header>
+      <main className="container">
         <div className="header">
           <img className="headshot" src={headshotImage} alt="Eric Fithian" />
           <div className="header-info">

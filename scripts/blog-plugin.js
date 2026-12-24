@@ -73,11 +73,14 @@ const page = ({ title, description, content, noindex, image }) => `<!doctype htm
     <link rel="stylesheet" href="/src/blog.css" />
   </head>
   <body class="blog-page">
-    <main class="container">
+    <header class="site-header">
       <nav class="site-tabs">
+        <a class="site-name" href="/">Eric Fithian</a>
         <a href="/">Home</a>
         <a href="/blog/" aria-current="page">Blog<span class="tab-indicator"></span></a>
       </nav>
+    </header>
+    <main class="container">
 ${content}
       <div class="footer">Eric Fithian · Chicago, IL</div>
     </main>

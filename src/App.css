@@ -27,7 +27,7 @@ a:hover {
 .container {
   max-width: 680px;
   margin: 0 auto;
-  padding: 3rem 1.5rem 1rem;
+  padding: 2rem 1.5rem 1rem;
 }
 
 .header {
@@ -65,10 +65,25 @@ a:hover {
   margin-bottom: 0.5rem;
 }
 
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 0;
+  background: var(--bg);
+}
+
+.site-tabs .site-name {
+  margin-right: auto;
+  color: var(--text);
+}
+
 .site-tabs {
   display: flex;
   gap: 1.75rem;
-  margin-bottom: 2rem;
   border-bottom: 1px solid #e5e5e5;
 }
 
@@ -296,6 +311,7 @@ section li {
 
 .cart {
   position: absolute;
+  z-index: 20;
   left: 0;
   top: 37px;
   width: 30px;
@@ -550,6 +566,10 @@ section li {
 
   .links {
     justify-content: center;
+  }
+
+  .site-header {
+    padding-inline: 1.25rem;
   }
 
   .container {
