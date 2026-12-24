@@ -124,9 +124,26 @@
   color: var(--text-secondary);
 }
 
+/* Text size, line height and paragraph gap match what Substack uses for articles. */
 .post-body {
   margin-top: 2rem;
   overflow-wrap: break-word;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 800px) {
+  .post-body {
+    font-size: 1.1875rem;
+  }
+}
+
+/* Justifying a narrow column opens wide gaps between words. */
+@media (max-width: 600px) {
+  .post-body {
+    text-align: left;
+    hyphens: manual;
+  }
 }
 
 .post-body .bare-url {
@@ -138,7 +155,7 @@
 }
 
 .post-body > * {
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.25rem;
 }
 
 /* Pulled up out of the body's top margin so it reads as part of the byline. */
@@ -154,8 +171,8 @@
   text-align: left;
   hyphens: manual;
   line-height: 1.35;
-  margin-top: 2rem;
-  margin-bottom: 0.7rem;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
 }
 
 .post-body h2 {
@@ -172,12 +189,12 @@
 }
 
 .post-body li {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
 }
 
 .post-body li > ul,
 .post-body li > ol {
-  margin-top: 0.25rem;
+  margin-top: 0.5rem;
 }
 
 .post-body img,
