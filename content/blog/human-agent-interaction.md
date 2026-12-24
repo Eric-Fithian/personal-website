@@ -25,18 +25,18 @@ I rarely read every word of my agents’ responses. According to [Brysbaert (201
   <figcaption><strong>Figure 1: Longer responses are skimmed more often.</strong> This figure reports how often users replied too soon to read the whole response (left) and, in those cases, the average share they skipped (right), assuming 238 words per minute. Users are weighted equally, with 95% confidence intervals.</figcaption>
 </figure>
 
-Furthermore, **users’ attention budgets don’t scale with agent response length** (Figure 2). Responses of 300+ words are typically 4.3 times longer than shorter responses, but users only spend 1.5 times as long to respond: a median of 155s versus 101s. We would expect a median response time of 437 seconds if we extrapolate the time per word users spent for \<300 word responses.
+Furthermore, **users’ attention budgets don’t scale with agent response length** (Figure 2). Responses of 300+ words are typically 4.3 times longer than shorter responses, but users only spend 1.5 times as long to respond: a median of 155s versus 101s. We would expect a median response time of 437 seconds if we extrapolated the time per word users spent for \<300 word responses.
 
 <figure>
   <img src="/blog/human-agent-interaction/reply_time_distribution_by_length.svg" width="1600" height="880" alt="Figure 2: Reply time doesn't scale with response length.">
   <figcaption><strong>Figure 2: Reply time doesn't scale with response length.</strong> This figure reports the time until the user's next message for responses under and over 300 words. The dotted curve shows what we'd expect for 300+ word responses if time per word stayed the same. Vertical lines mark medians.</figcaption>
 </figure>
 
-The actual reading coverage for these chats is likely lower as this doesn’t account for the time users spend investigating code, thinking, or crafting their own response. **Humans have a limited attention budget, and agents are not optimized for this.**
+The actual reading coverage for these chats is likely lower, as this doesn’t account for the time users spend investigating code, thinking, or crafting their own response. **Humans have a limited attention budget, and agents are not optimized for this.**
 
 ## Issue 3: Agents don’t know what the user paid attention to
 
-To make things worse, from the agent’s perspective it looks like the user read the whole response ([Shaikh et al. 2024](https://arxiv.org/abs/2311.09144)). They have no reason to think otherwise unless made explicit by the subsequent user responses, which is never guaranteed.
+To make things worse, from the agent’s perspective, it looks like the user read the whole response ([Shaikh et al. 2024](https://arxiv.org/abs/2311.09144)). They have no reason to think otherwise unless it is made explicit by the subsequent user responses, which is never guaranteed.
 
 ## Implication: Inefficient collaboration
 
