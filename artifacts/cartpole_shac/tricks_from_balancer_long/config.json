@@ -1,0 +1,22 @@
+{
+  "run": "tricks_from_balancer_long",
+  "seed": 0,
+  "iterations": 2500,
+  "n_envs": 768,
+  "horizon": 128,
+  "hidden": 96,
+  "actor_lr": 0.0005,
+  "critic_lr": 0.001,
+  "critic_epochs": 4,
+  "critic_minibatches": 4,
+  "target_decay": 0.9,
+  "gamma": 0.9985,
+  "td_lambda": 0.97,
+  "init_std": 0.15,
+  "final_std": 0.02,
+  "eval_every": 50,
+  "init_policy": "src/assets/cartpole_policy.json",
+  "critic_warmup": 100,
+  "commit": "7fccd72f4369bf53ae68db80c1dcba1f0c989869",
+  "algorithm": "shac"
+}

@@ -1,6 +1,13 @@
 import { useEffect, useRef } from "react";
 import cartPolePolicy from "./assets/cartpole_policy.json";
+import trickPolicy from "./assets/cartpole_tricks_policy.json";
 import cartPoleConfig from "../config/cartpole_config.json";
+
+// Each trick is a list of full-turn spins to land in turn, all at the center of the track.
+const TRICKS = [[1], [2], [3], [1, -1]];
+const MAX_TURNS = 3.5;
+const TRICK_TIMEOUT_SECONDS = 8;
+const randomTrickDelay = () => 3 + Math.random() * 5;
 
 function CartPole() {
   const cartZoneRef = useRef(null);
@@ -70,6 +77,10 @@ function CartPole() {
     const heldSubsteps = 4;
     let held = null;
     let prevYDot = 0;
+    const tricksAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let trick = null;
+    let steadySeconds = 0;
+    let trickDelay = randomTrickDelay();
 
     const updateCartDamageVisual = () => {
       const damageLevel = wallHitCount >= 2 ? 3 : wallHitCount + 1;
@@ -122,11 +133,55 @@ function CartPole() {
 
     const tanhVector = (vector) => vector.map((value) => Math.tanh(value));
 
-    const policyAction = (observation) => {
-      const hidden1 = tanhVector(matVecAdd(cartPolePolicy.w1, observation, cartPolePolicy.b1));
-      const hidden2 = tanhVector(matVecAdd(cartPolePolicy.w2, hidden1, cartPolePolicy.b2));
-      const output = matVecAdd(cartPolePolicy.w3, hidden2, cartPolePolicy.b3);
+    const policyAction = (policy, observation) => {
+      const hidden1 = tanhVector(matVecAdd(policy.w1, observation, policy.b1));
+      const hidden2 = tanhVector(matVecAdd(policy.w2, hidden1, policy.b2));
+      const output = matVecAdd(policy.w3, hidden2, policy.b3);
       return Math.tanh(output[0]);
+    };
+
+    const stopTrick = () => {
+      trick = null;
+      steadySeconds = 0;
+      trickDelay = randomTrickDelay();
+    };
+
+    const startSpin = (spins, mirror) => {
+      const upright = 2 * Math.PI * Math.round(theta / (2 * Math.PI));
+      const [turns, ...rest] = spins;
+      trick = { theta: upright + 2 * Math.PI * turns * mirror, rest, mirror, seconds: 0 };
+    };
+
+    // Balancing always comes first: a trick starts only after Jared has been steady for a while, and any visitor input ends it.
+    const updateTrick = (dt, interrupted) => {
+      if (interrupted) {
+        stopTrick();
+        return;
+      }
+      if (trick) {
+        trick.seconds += dt;
+        const landed = Math.abs(theta - trick.theta) < 0.15 && Math.abs(thetaDot) < 1 && Math.abs(x) < 0.3;
+        if (landed && trick.rest.length > 0) {
+          startSpin(trick.rest, trick.mirror);
+        } else if (landed || trick.seconds > TRICK_TIMEOUT_SECONDS) {
+          stopTrick();
+        }
+        return;
+      }
+      const steady = Math.cos(theta) > 0.99 && Math.abs(thetaDot) < 0.5 && Math.abs(x) < 0.4;
+      steadySeconds = steady ? steadySeconds + dt : 0;
+      if (tricksAllowed && steadySeconds > trickDelay) {
+        startSpin(TRICKS[Math.floor(Math.random() * TRICKS.length)], Math.random() < 0.5 ? -1 : 1);
+      }
+    };
+
+    const chooseAction = (observation) => {
+      if (!trick) {
+        return policyAction(cartPolePolicy, observation);
+      }
+      const turnsLeft = clamp((trick.theta - theta) / (2 * Math.PI), -MAX_TURNS, MAX_TURNS);
+      // The last input is where on the track to land; the policy can also dash there, but flips always land at the center.
+      return policyAction(trickPolicy, [...observation, turnsLeft, 0]);
     };
 
     const simulateStep = (dt) => {
@@ -155,7 +210,8 @@ function CartPole() {
       const windNorm = windForce / forceMag;
       const userControlActive = keysPressed.size > 0;
       const observation = [leftNorm, rightNorm, xDotNorm, sinTheta, cosTheta, thetaDotNorm, windNorm];
-      const action = userControlActive ? 0 : policyAction(observation);
+      updateTrick(dt, userControlActive || y < 0 || yDot !== 0);
+      const action = userControlActive ? 0 : chooseAction(observation);
       const controlForce = action * forceMag * controlAccelerationScale;
       let keyboardForceApplied = 0;
       if (keysPressed.has("ArrowLeft")) {
@@ -306,6 +362,7 @@ function CartPole() {
         pointerX: event.clientX,
         pointerY: event.clientY,
       };
+      stopTrick();
       document.body.style.cursor = "grabbing";
     };
 

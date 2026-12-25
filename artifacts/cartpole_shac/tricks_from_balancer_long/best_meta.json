@@ -1,0 +1,77 @@
+{
+  "iteration": 2450,
+  "metric": "mean trick reward",
+  "value": 0.748106561601162,
+  "scores": {
+    "dash_left": {
+      "landed": 1.0,
+      "reward": 0.8478138446807861,
+      "seconds": 1.883333444595337,
+      "wall_hit": 0.0
+    },
+    "dash_right": {
+      "landed": 1.0,
+      "reward": 0.8443766832351685,
+      "seconds": 1.7333334684371948,
+      "wall_hit": 0.0
+    },
+    "spin_+1": {
+      "landed": 1.0,
+      "reward": 0.8137972950935364,
+      "seconds": 1.7916667461395264,
+      "wall_hit": 0.0
+    },
+    "spin_+2": {
+      "landed": 1.0,
+      "reward": 0.7171099185943604,
+      "seconds": 2.5416667461395264,
+      "wall_hit": 0.0
+    },
+    "spin_+3": {
+      "landed": 1.0,
+      "reward": 0.6215680837631226,
+      "seconds": 3.2750000953674316,
+      "wall_hit": 0.0
+    },
+    "spin_-1": {
+      "landed": 1.0,
+      "reward": 0.8131911158561707,
+      "seconds": 1.8000000715255737,
+      "wall_hit": 0.0
+    },
+    "spin_-2": {
+      "landed": 1.0,
+      "reward": 0.7133495807647705,
+      "seconds": 2.5625,
+      "wall_hit": 0.0
+    },
+    "spin_-3": {
+      "landed": 1.0,
+      "reward": 0.6136459708213806,
+      "seconds": 3.3333334922790527,
+      "wall_hit": 0.0
+    }
+  },
+  "config": {
+    "run": "tricks_from_balancer_long",
+    "seed": 0,
+    "iterations": 2500,
+    "n_envs": 768,
+    "horizon": 128,
+    "hidden": 96,
+    "actor_lr": 0.0005,
+    "critic_lr": 0.001,
+    "critic_epochs": 4,
+    "critic_minibatches": 4,
+    "target_decay": 0.9,
+    "gamma": 0.9985,
+    "td_lambda": 0.97,
+    "init_std": 0.15,
+    "final_std": 0.02,
+    "eval_every": 50,
+    "init_policy": "src/assets/cartpole_policy.json",
+    "critic_warmup": 100,
+    "commit": "7fccd72f4369bf53ae68db80c1dcba1f0c989869",
+    "algorithm": "shac"
+  }
+}

@@ -44,7 +44,7 @@ function throwOnce(mount, index) {
   let frame;
   let tick = 0;
   globalThis.refs = [zone, cart, pendulum].map((current) => ({ current }));
-  globalThis.window = { addEventListener: (name, f) => { listeners[name] = f; }, requestAnimationFrame: (f) => { frame = f; return 1; }, innerHeight: 800 };
+  globalThis.window = { matchMedia: () => ({ matches: true }), addEventListener: (name, f) => { listeners[name] = f; }, requestAnimationFrame: (f) => { frame = f; return 1; }, innerHeight: 800 };
   globalThis.document = { body: { style: {} }, activeElement: null };
   const realNow = performance.now;
   performance.now = () => 0;

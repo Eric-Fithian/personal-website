@@ -43,7 +43,7 @@ function runEpisode(mount, policy, angle) {
   const [zone, cart, pendulum] = [element(), element(), element()];
   let frame;
   globalThis.refs = [zone, cart, pendulum].map((current) => ({ current }));
-  globalThis.window = { addEventListener() {}, requestAnimationFrame: (f) => { frame = f; return 1; }, innerHeight: 800 };
+  globalThis.window = { matchMedia: () => ({ matches: true }), addEventListener() {}, requestAnimationFrame: (f) => { frame = f; return 1; }, innerHeight: 800 };
   globalThis.document = { body: { style: {} }, activeElement: null };
   const realRandom = Math.random;
   const realNow = performance.now;

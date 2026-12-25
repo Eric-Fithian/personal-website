@@ -29,6 +29,9 @@ Eric writes posts in Notion and asks an agent to publish them; there is no edito
 - `scripts/evaluate_cartpole_policy.py` scores policies on every condition. Choose between models with `--split validation` and use `--split test` only for the final one.
 - The site keeps the policy on at any spin speed, and the old SAC policy often never recovers that way. Before shipping a new policy, run `scripts/throw_cartpole_component.mjs`, which throws Jared through the real component.
 
+- Flips use a second policy, `src/assets/cartpole_tricks_policy.json`, trained by `scripts/train_cartpole_tricks.py` (run `tricks_from_balancer_long`, started from the live balancing policy). Its weights are the run's `best.json` rounded to 4 significant digits to keep the download small. `CartPole.jsx` decides when he flips.
+- After changing either policy or the trick timing, run `scripts/watch_cartpole_component.mjs`, which leaves Jared alone in the real component and reports landings, wall hits and time upright.
+
 ## Cursor Cloud specific instructions
 
 This is a React + Vite static personal/academic website. No backend, no database, no external APIs at runtime.
