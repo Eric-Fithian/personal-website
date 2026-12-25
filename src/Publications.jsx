@@ -93,6 +93,7 @@ const PUBLICATIONS = {
       links: [
         ["arxiv", "arXiv", "https://arxiv.org/abs/2603.27341"],
         ["pdf", "medRxiv", "https://www.medrxiv.org/content/10.64898/2026.03.26.26349455v2"],
+        ["docs", "Booth Review", "https://www.chicagobooth.edu/review/why-ai-still-struggles-or"],
       ],
     },
   ],
