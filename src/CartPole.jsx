@@ -68,11 +68,6 @@ function CartPole() {
     const heldSpinDamping = 1.5;
     const maxHeldSpin = 30;
     const heldSubsteps = 4;
-    // Measured in simulation: past about 200 RPM the policy can sustain the spin forever instead of recovering.
-    // It stays off until well below that, so it does not flicker on and off around the cutoff.
-    const spinCutoff = 21;
-    const spinResume = 12;
-    let spunOut = false;
     let held = null;
     let prevYDot = 0;
 
@@ -160,12 +155,7 @@ function CartPole() {
       const windNorm = windForce / forceMag;
       const userControlActive = keysPressed.size > 0;
       const observation = [leftNorm, rightNorm, xDotNorm, sinTheta, cosTheta, thetaDotNorm, windNorm];
-      if (Math.abs(thetaDot) >= spinCutoff) {
-        spunOut = true;
-      } else if (Math.abs(thetaDot) < spinResume) {
-        spunOut = false;
-      }
-      const action = userControlActive || spunOut ? 0 : policyAction(observation);
+      const action = userControlActive ? 0 : policyAction(observation);
       const controlForce = action * forceMag * controlAccelerationScale;
       let keyboardForceApplied = 0;
       if (keysPressed.has("ArrowLeft")) {
