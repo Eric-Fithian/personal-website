@@ -1,0 +1,40 @@
+{
+  "iteration": 1650,
+  "metric": "selection_score",
+  "value": 1184.4246758355034,
+  "scores": {
+    "long_track_wind": 1120.5281982421875,
+    "short_track_wind": 873.9517822265625,
+    "site_after_throw": 1158.0198974609375,
+    "site_no_wind": 1460.0977783203125,
+    "site_page_load": 1612.265380859375,
+    "site_track_wind": 1031.6781005859375,
+    "strongest_wind": 880.1851196289062,
+    "training_distribution": 1083.141845703125,
+    "site_after_throw_no_cutoff": 1439.9539794921875
+  },
+  "config": {
+    "run": "fast_spin_horizon_128",
+    "seed": 0,
+    "iterations": 2000,
+    "n_envs": 1024,
+    "horizon": 128,
+    "actor_lr": 0.0004,
+    "critic_lr": 0.0005,
+    "critic_epochs": 4,
+    "critic_minibatches": 4,
+    "target_decay": 0.9,
+    "gamma": 0.9985,
+    "td_lambda": 0.97,
+    "init_std": 0.1,
+    "final_std": 0.01,
+    "task_start_fraction": 0.4,
+    "eval_every": 50,
+    "init_policy": null,
+    "init_checkpoint": "artifacts/cartpole_runs/shac_warmstart/fast_spin_init.pkl",
+    "no_spin_cutoff": true,
+    "max_spin": 34.0,
+    "commit": "664a1909cf960ea22684218326a60537af89f5e0",
+    "algorithm": "shac"
+  }
+}

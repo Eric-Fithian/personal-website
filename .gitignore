@@ -32,3 +32,6 @@ dist-ssr
 public/cv
 
 DSC00914.png
+
+# Cart-pole training runs; the live model's files are in artifacts/cartpole_shac
+artifacts/cartpole_runs

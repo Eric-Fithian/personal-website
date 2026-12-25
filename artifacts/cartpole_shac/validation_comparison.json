@@ -1,0 +1,302 @@
+{
+  "split": "validation",
+  "episodes": 512,
+  "results": {
+    "artifacts/cartpole_runs/shac_warmstart/best.json": {
+      "training_distribution": {
+        "mean": 1088.3937405575748,
+        "sem": 6.553774977166062,
+        "p5": 826.342490019045,
+        "min": 621.4110637267972,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.90234375
+      },
+      "short_track_wind": {
+        "mean": 860.6889933069111,
+        "sem": 5.39061530674962,
+        "p5": 661.037563767175,
+        "min": 131.23666434080909,
+        "wall_terminated": 0.001953125,
+        "upright_at_end": 0.859375
+      },
+      "site_track_wind": {
+        "mean": 1026.0232750160799,
+        "sem": 4.470871176726859,
+        "p5": 857.6756092581214,
+        "min": 699.9398737691312,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.89453125
+      },
+      "long_track_wind": {
+        "mean": 1116.133481946055,
+        "sem": 3.996317144493673,
+        "p5": 957.6733086483787,
+        "min": 754.7993105363782,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.916015625
+      },
+      "strongest_wind": {
+        "mean": 874.8061658684607,
+        "sem": 4.94133924074559,
+        "p5": 684.0863635950936,
+        "min": 517.3625626002159,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.67578125
+      },
+      "site_no_wind": {
+        "mean": 1433.3789668149484,
+        "sem": 0.03421443090882775,
+        "p5": 1432.2121128964332,
+        "min": 1431.6100870886733,
+        "wall_terminated": 0.0,
+        "upright_at_end": 1.0
+      },
+      "site_page_load": {
+        "mean": 1581.9717837674223,
+        "sem": 4.358902614432399,
+        "p5": 1424.2723088027844,
+        "min": 1393.5177121970908,
+        "wall_terminated": 0.0,
+        "upright_at_end": 1.0
+      },
+      "site_after_throw": {
+        "mean": 1014.4581308709782,
+        "sem": 31.072071793040664,
+        "p5": 11.006170184421777,
+        "min": 0.23478849944892727,
+        "wall_terminated": 0.115234375,
+        "upright_at_end": 0.701171875
+      },
+      "site_after_throw_no_cutoff": {
+        "mean": 1389.7247594873124,
+        "sem": 8.556049748217411,
+        "p5": 1060.6786499982434,
+        "min": 997.1084362962894,
+        "wall_terminated": 0.0,
+        "upright_at_end": 1.0
+      }
+    },
+    "artifacts/cartpole_runs/fast_spin_horizon_64/best.json": {
+      "training_distribution": {
+        "mean": 1088.3394114340886,
+        "sem": 6.545768287224103,
+        "p5": 826.8681184881788,
+        "min": 637.4637253000199,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.888671875
+      },
+      "short_track_wind": {
+        "mean": 859.1810230593878,
+        "sem": 5.447345307663282,
+        "p5": 658.4788142356464,
+        "min": 374.09317638090005,
+        "wall_terminated": 0.0078125,
+        "upright_at_end": 0.833984375
+      },
+      "site_track_wind": {
+        "mean": 1028.660752480152,
+        "sem": 4.373078661674582,
+        "p5": 852.4004638950728,
+        "min": 717.6908021435604,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.89453125
+      },
+      "long_track_wind": {
+        "mean": 1114.3310241059196,
+        "sem": 4.006112551483973,
+        "p5": 956.2210828945963,
+        "min": 798.8281663236467,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.9140625
+      },
+      "strongest_wind": {
+        "mean": 876.2088751582537,
+        "sem": 4.856794834201374,
+        "p5": 694.769466627184,
+        "min": 583.3796150430127,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.65625
+      },
+      "site_no_wind": {
+        "mean": 1455.3514377787703,
+        "sem": 0.03555634114383107,
+        "p5": 1454.1112677565015,
+        "min": 1453.5840671988917,
+        "wall_terminated": 0.0,
+        "upright_at_end": 1.0
+      },
+      "site_page_load": {
+        "mean": 1605.9567819258336,
+        "sem": 4.4306677809043915,
+        "p5": 1447.8593128150953,
+        "min": 1374.4969253558322,
+        "wall_terminated": 0.0,
+        "upright_at_end": 1.0
+      },
+      "site_after_throw": {
+        "mean": 1028.6563749726583,
+        "sem": 31.518736170405976,
+        "p5": 11.006170184421777,
+        "min": 0.23478849944892727,
+        "wall_terminated": 0.1171875,
+        "upright_at_end": 0.69921875
+      },
+      "site_after_throw_no_cutoff": {
+        "mean": 1412.1328992423512,
+        "sem": 8.536736169202486,
+        "p5": 1088.9421077355819,
+        "min": 977.507050976505,
+        "wall_terminated": 0.0,
+        "upright_at_end": 1.0
+      }
+    },
+    "artifacts/cartpole_runs/fast_spin_horizon_128/best.json": {
+      "training_distribution": {
+        "mean": 1093.3055176664216,
+        "sem": 6.549309269428686,
+        "p5": 822.1874276211332,
+        "min": 630.386188202401,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.896484375
+      },
+      "short_track_wind": {
+        "mean": 869.3491453572813,
+        "sem": 5.186027476790503,
+        "p5": 691.7072929383093,
+        "min": 579.8739647759146,
+        "wall_terminated": 0.001953125,
+        "upright_at_end": 0.849609375
+      },
+      "site_track_wind": {
+        "mean": 1032.7181447519279,
+        "sem": 4.3742205077705645,
+        "p5": 862.464175740795,
+        "min": 732.9180884253592,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.89453125
+      },
+      "long_track_wind": {
+        "mean": 1116.3126645594339,
+        "sem": 4.048025032854146,
+        "p5": 955.2868916118051,
+        "min": 754.3977208705695,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.90625
+      },
+      "strongest_wind": {
+        "mean": 879.1676058289711,
+        "sem": 4.8580107058663975,
+        "p5": 705.0962693397084,
+        "min": 594.0936423173644,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.671875
+      },
+      "site_no_wind": {
+        "mean": 1460.002528141849,
+        "sem": 0.039963499175273615,
+        "p5": 1458.613694900065,
+        "min": 1458.1510193569068,
+        "wall_terminated": 0.0,
+        "upright_at_end": 1.0
+      },
+      "site_page_load": {
+        "mean": 1611.7356453329126,
+        "sem": 4.388220101584551,
+        "p5": 1453.4539399741286,
+        "min": 1416.7867939535713,
+        "wall_terminated": 0.0,
+        "upright_at_end": 1.0
+      },
+      "site_after_throw": {
+        "mean": 1033.8993228487116,
+        "sem": 31.675255437400335,
+        "p5": 11.006170184421777,
+        "min": 0.23478849944892727,
+        "wall_terminated": 0.1171875,
+        "upright_at_end": 0.69921875
+      },
+      "site_after_throw_no_cutoff": {
+        "mean": 1420.2974825424308,
+        "sem": 8.512067477637672,
+        "p5": 1100.7145479151288,
+        "min": 993.0862348830378,
+        "wall_terminated": 0.0,
+        "upright_at_end": 1.0
+      }
+    },
+    "artifacts/cartpole_runs/fast_spin_horizon_256/best.json": {
+      "training_distribution": {
+        "mean": 1093.2562662076755,
+        "sem": 6.523975487820053,
+        "p5": 826.1149575362462,
+        "min": 625.412157492369,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.90625
+      },
+      "short_track_wind": {
+        "mean": 866.2965968748347,
+        "sem": 5.294689459127748,
+        "p5": 665.7529378064288,
+        "min": 546.2470501787864,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.85546875
+      },
+      "site_track_wind": {
+        "mean": 1032.1825312725139,
+        "sem": 4.289783306000311,
+        "p5": 867.2466840503299,
+        "min": 747.8428985473083,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.89453125
+      },
+      "long_track_wind": {
+        "mean": 1117.3941968246766,
+        "sem": 3.9570059981544725,
+        "p5": 960.2270753785526,
+        "min": 839.0337361680316,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.916015625
+      },
+      "strongest_wind": {
+        "mean": 880.0383033209043,
+        "sem": 4.809083471690983,
+        "p5": 693.065146321582,
+        "min": 581.0592606377994,
+        "wall_terminated": 0.0,
+        "upright_at_end": 0.677734375
+      },
+      "site_no_wind": {
+        "mean": 1459.1983946765836,
+        "sem": 0.034650475335636595,
+        "p5": 1458.0095057904716,
+        "min": 1457.5614564901314,
+        "wall_terminated": 0.0,
+        "upright_at_end": 1.0
+      },
+      "site_page_load": {
+        "mean": 1612.0869783315131,
+        "sem": 4.407087024610873,
+        "p5": 1451.3809635792313,
+        "min": 1402.6321585803564,
+        "wall_terminated": 0.0,
+        "upright_at_end": 1.0
+      },
+      "site_after_throw": {
+        "mean": 1034.4509000973062,
+        "sem": 31.68808868894438,
+        "p5": 11.006170184421777,
+        "min": 0.23478849944892727,
+        "wall_terminated": 0.1171875,
+        "upright_at_end": 0.69921875
+      },
+      "site_after_throw_no_cutoff": {
+        "mean": 1421.2259310792122,
+        "sem": 8.487673357617805,
+        "p5": 1099.890954694633,
+        "min": 1004.5755622251223,
+        "wall_terminated": 0.0,
+        "upright_at_end": 1.0
+      }
+    }
+  }
+}

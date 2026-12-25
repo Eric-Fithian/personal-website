@@ -1,0 +1,21 @@
+{
+  "run": "shac_warmstart",
+  "seed": 0,
+  "iterations": 3000,
+  "n_envs": 1024,
+  "horizon": 64,
+  "actor_lr": 0.001,
+  "critic_lr": 0.001,
+  "critic_epochs": 4,
+  "critic_minibatches": 4,
+  "target_decay": 0.9,
+  "gamma": 0.9985,
+  "td_lambda": 0.97,
+  "init_std": 0.1,
+  "final_std": 0.02,
+  "task_start_fraction": 0.6,
+  "eval_every": 50,
+  "init_policy": "src/assets/cartpole_policy.json",
+  "commit": "664a1909cf960ea22684218326a60537af89f5e0",
+  "algorithm": "shac"
+}
