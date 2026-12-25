@@ -77,7 +77,7 @@ const page = ({ title, description, content, noindex, image }) => `<!doctype htm
       <nav class="site-tabs">
         <a class="site-name" href="/">Eric Fithian</a>
         <a href="/">Home</a>
-        <a href="/blog/" aria-current="page">Blog<span class="tab-indicator"></span></a>
+        <a href="/blog/" aria-current="page">Writing<span class="tab-indicator"></span></a>
       </nav>
     </header>
     <main class="container">
@@ -92,9 +92,9 @@ ${content}
 
 const indexPage = (posts) =>
   page({
-    title: "Blog · Eric Fithian",
-    description: "Blog posts by Eric Fithian",
-    content: `<h1 class="blog-title">Blog</h1>
+    title: "Writing · Eric Fithian",
+    description: "Writing by Eric Fithian",
+    content: `<h1 class="blog-title">Writing</h1>
 ${
   posts.length
     ? `<ul class="post-list">${posts
