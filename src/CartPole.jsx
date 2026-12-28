@@ -7,7 +7,7 @@ import cartPoleConfig from "../config/cartpole_config.json";
 const TRICKS = [[1], [2], [3], [1, -1]];
 const MAX_TURNS = 3.5;
 const TRICK_TIMEOUT_SECONDS = 8;
-const randomTrickDelay = () => 3 + Math.random() * 5;
+const randomTrickDelay = () => 1.5 + Math.random() * 2.5;
 
 function CartPole() {
   const cartZoneRef = useRef(null);
