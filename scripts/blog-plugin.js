@@ -8,6 +8,8 @@ import { parse } from "yaml";
 const CONTENT_DIR = "content/blog";
 const OUTPUT_DIR = "blog";
 const SITE_URL = "https://ericfithian.com";
+// Average adult silent reading speed (Brysbaert, 2019).
+const WORDS_PER_MINUTE = 238;
 
 // Captures the YAML between the opening and closing "---" lines, then the Markdown body after them.
 const FRONTMATTER = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
@@ -16,6 +18,10 @@ const STATUSES = ["published", "unlisted", "draft"];
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // Matches an ISO calendar date such as "2026-12-23".
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+// Matches KaTeX's hidden MathML copy of an equation, which would otherwise be counted twice, or any HTML tag.
+const NOT_PROSE = /<math[\s\S]*?<\/math>|<[^>]*>/g;
+// Matches a run of non-whitespace characters, counted as one word.
+const WORD = /\S+/g;
 
 const markdown = new MarkdownIt({
   html: true,
@@ -25,6 +31,8 @@ const markdown = new MarkdownIt({
 }).use(katex, { throwOnError: true });
 
 const escapeHtml = markdown.utils.escapeHtml;
+
+const readingMinutes = (html) => Math.round((html.replace(NOT_PROSE, "").match(WORD)?.length ?? 0) / WORDS_PER_MINUTE);
 
 // Marks links whose text is the address itself, so that only those may wrap mid-word.
 markdown.renderer.rules.link_open = (tokens, index, options, _, self) => {
@@ -43,14 +51,15 @@ function readPost(file) {
   if (!summary) throw new Error(`${file}: frontmatter needs a summary`);
   if (!STATUSES.includes(status)) throw new Error(`${file}: status must be one of ${STATUSES.join(", ")}`);
   if (Object.keys(unknown).length) throw new Error(`${file}: unknown frontmatter keys ${Object.keys(unknown)}`);
-  return { slug, title, date, summary, status, image, body: markdown.render(match[2]) };
+  const body = markdown.render(match[2]);
+  return { slug, title, date, summary, status, image, body, minutes: readingMinutes(body) };
 }
 
 const formatDate = (date) =>
   new Date(date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-const dateTag = ({ date, status }) =>
-  `<time class="post-date" datetime="${date}">${formatDate(date)}${status === "draft" ? " · Draft" : ""}</time>`;
+const postMeta = ({ date, minutes, status }) =>
+  `<div class="post-date"><time datetime="${date}">${formatDate(date)}</time> · ${minutes} min read${status === "draft" ? " · Draft" : ""}</div>`;
 
 const socialImage = (path) => `
     <meta property="og:image" content="${SITE_URL}${escapeHtml(path)}" />
@@ -101,7 +110,7 @@ ${
         .map(
           (post) => `<li><a class="post-card" href="/blog/${post.slug}/">
 ${post.image ? `<img class="post-thumbnail" src="${escapeHtml(post.image)}" alt="" />` : ""}
-<div>${dateTag(post)}
+<div>${postMeta(post)}
 <span class="post-list-title">${escapeHtml(post.title)}</span></div></a></li>`,
         )
         .join("\n")}</ul>`
@@ -118,7 +127,7 @@ const postPage = (post) =>
     content: `<article class="post">
 <a class="back-link" href="/blog/" aria-label="Back to all posts" title="All posts"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg></a>
 <h1 class="blog-title">${escapeHtml(post.title)}</h1>
-${dateTag(post)}
+${postMeta(post)}
 <div class="post-body">
 ${post.body}
 </div>

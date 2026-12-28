@@ -1,6 +1,6 @@
 ---
 title: "Human + Agent Interaction: “I ain’t reading all that”"
-date: 2026-12-23
+date: 2026-12-28
 summary: The main way we interact with AI is through a back-and-forth chat.
 status: published
 image: /blog/human-agent-interaction/attention_gap_road_simplified.png
