@@ -45,6 +45,7 @@ function App() {
           </p>
         </section>
 
+        {/*
         <section>
           <h2>
             What I&apos;m reading about <span className="inline-muted">October 2026</span>
@@ -55,6 +56,7 @@ function App() {
             <li>Latent reasoning in LLMs</li>
           </ul>
         </section>
+        */}
 
         <section>
           <h2>News</h2>
